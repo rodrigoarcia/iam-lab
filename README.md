@@ -38,14 +38,15 @@ Users follow a department naming pattern, so access rules are easy to test.
 - [x] Okta org created
 - [x] Entra ID lab tenant with P2 trial and a dedicated admin account
 - [x] Test users by department in Okta and Entra ID
-- [ ] Groups and group-based app assignment
-- [ ] SSO with a SAML 2.0 app
-- [ ] SSO with an OpenID Connect app
-- [ ] MFA policies in Okta and Entra ID
-- [ ] Conditional Access policies (require MFA, block legacy authentication, location-based rules)
+- [x] Groups and group-based app assignment (Okta)
+- [x] SSO with a SAML 2.0 app (Okta)
+- [ ] SSO with an OpenID Connect app (blocked by a 400 error, see [troubleshooting](docs/01-okta-and-entra-conditional-access.md#troubleshooting-notes))
+- [x] MFA policies in Okta (enrollment and authentication policies)
+- [x] Conditional Access in Entra ID: MFA for all users, phishing-resistant MFA for admins
 - [ ] Federation between Okta and Entra ID
 - [ ] Joiner / mover / leaver workflow
-- [ ] Automation with PowerShell and Microsoft Graph (see [graph-automation](https://github.com/USERNAME/graph-automation))
+- [ ] Automation with PowerShell and Microsoft Graph (in progress: report on expiring app secrets and certificates)
+- [ ] Log monitoring with Splunk
 
 ## Write-ups
 
@@ -53,7 +54,8 @@ Each part of the lab has its own page in [`docs/`](docs/) with the goal, steps, 
 
 | # | Topic | Status |
 |---|---|---|
-| 01 | Lab setup: Okta org and Entra ID tenant | In progress |
+| 01 | [Okta users, groups, MFA and SAML SSO, plus Entra ID Conditional Access](docs/01-okta-and-entra-conditional-access.md) | Done |
+| 02 | PowerShell and Microsoft Graph automation | In progress |
 
 ## Security practices
 
@@ -64,7 +66,7 @@ Each part of the lab has its own page in [`docs/`](docs/) with the goal, steps, 
 
 ## Skills shown
 
-SSO (SAML 2.0, OIDC) · MFA · Conditional Access · Group-based access (RBAC) · Identity lifecycle · Technical documentation
+SSO (SAML 2.0) · MFA · Conditional Access · Authentication strengths and passkeys · Group-based access (RBAC) · Log analysis · Technical documentation
 
 ## Cost
 
