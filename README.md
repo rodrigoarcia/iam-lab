@@ -55,7 +55,7 @@ Each part of the lab has its own page in [`docs/`](docs/) with the goal, steps, 
 | # | Topic | Status |
 |---|---|---|
 | 01 | [Okta users, groups, MFA and SAML SSO, plus Entra ID Conditional Access](docs/01-okta-and-entra-conditional-access.md) | Done |
-| 02 | PowerShell and Microsoft Graph automation | In progress |
+| 02 | [PowerShell and Microsoft Graph: report on expiring app secrets](docs/02-powershell-graph-expiring-credentials.md) | Done (script in [graph-automation](https://github.com/rodrigoarcia/graph-automation)) |
 
 ## Security practices
 
