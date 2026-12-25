@@ -2,7 +2,7 @@
 
 A hands-on identity and access management lab. I built it to practice the daily work of an identity administrator: single sign-on, MFA, Conditional Access, and the user lifecycle.
 
-> **Note:** All users and data in this lab are fake. Screenshots are blurred. No secrets, tenant IDs, or real user data are stored in this repository.
+> **Note:** All users and data in this lab are fake. Sensitive details in screenshots (domain, tenant and object IDs, IP addresses, emails) are covered with black boxes. No secrets, tenant IDs, or real user data are stored in this repository.
 
 ## Architecture
 
@@ -44,8 +44,8 @@ Users follow a department naming pattern, so access rules are easy to test.
 - [x] MFA policies in Okta (enrollment and authentication policies)
 - [x] Conditional Access in Entra ID: MFA for all users, phishing-resistant MFA for admins
 - [ ] Federation between Okta and Entra ID
-- [ ] Joiner / mover / leaver workflow
-- [ ] Automation with PowerShell and Microsoft Graph (in progress: report on expiring app secrets and certificates)
+- [x] Joiner / mover / leaver scripts with PowerShell and Microsoft Graph (`-WhatIf`, logging, audit log check)
+- [x] Automation with PowerShell and Microsoft Graph: read-only report on expiring app secrets and certificates
 - [ ] Log monitoring with Splunk
 
 ## Write-ups
@@ -56,17 +56,19 @@ Each part of the lab has its own page in [`docs/`](docs/) with the goal, steps, 
 |---|---|---|
 | 01 | [Okta users, groups, MFA and SAML SSO, plus Entra ID Conditional Access](docs/01-okta-and-entra-conditional-access.md) | Done |
 | 02 | [PowerShell and Microsoft Graph: report on expiring app secrets](docs/02-powershell-graph-expiring-credentials.md) | Done (script in [graph-automation](https://github.com/rodrigoarcia/graph-automation)) |
+| 03 | [PowerShell and Microsoft Graph: Joiner, Mover and Leaver scripts](docs/03-powershell-graph-joiner-mover-leaver.md) | Done (scripts in [graph-automation](https://github.com/rodrigoarcia/graph-automation)) |
 
 ## Security practices
 
 - Dedicated admin account with MFA; daily accounts have no admin rights
 - Least privilege: users get access through groups, not one by one
 - No secrets in the repository (see [`.gitignore`](.gitignore))
-- Tenant IDs, domains, and emails are blurred in every screenshot
+- Tenant IDs, domains, and emails are covered in every screenshot
+- Scripts that change data run only as the lab admin, support `-WhatIf`, and write a log
 
 ## Skills shown
 
-SSO (SAML 2.0) · MFA · Conditional Access · Authentication strengths and passkeys · Group-based access (RBAC) · Log analysis · Technical documentation
+SSO (SAML 2.0) · MFA · Conditional Access · Authentication strengths and passkeys · Group-based access (RBAC) · User lifecycle (Joiner, Mover, Leaver) · PowerShell and Microsoft Graph · Audit log analysis · Technical documentation
 
 ## Cost
 
